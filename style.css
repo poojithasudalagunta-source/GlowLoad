@@ -1,0 +1,135 @@
+/* ---------------------- */
+/* 1. Basic Reset for All Elements */
+/* ---------------------- */
+* {
+  margin: 0; /* Remove default space around elements */
+  padding: 0; /* Remove default padding inside elements */
+  box-sizing: border-box; /* Make width and height include padding/border */
+  font-family: "Segoe UI", sans-serif; /* Make text look nice and clean */
+}
+
+/* ---------------------- */
+/* 2. Body Styling (The whole page) */
+/* ---------------------- */
+body {
+  height: 100vh; /* Make body take full screen height */
+  display: flex; /* Use flexbox to easily center content */
+  justify-content: center; /* Center horizontally */
+  align-items: center; /* Center vertically */
+  background: #0b1220; /* Dark background color */
+  color: #e5e7eb; /* Light text color */
+}
+
+/* ---------------------- */
+/* 3. Loader Container (Box that holds loader) */
+/* ---------------------- */
+.loader-container {
+  width: 340px; /* How wide the loader box is */
+  text-align: center; /* Center text inside the box */
+}
+
+/* ---------------------- */
+/* 4. Title Styling */
+/* ---------------------- */
+.title {
+  margin-bottom: 22px; /* Space below the title */
+  font-size: 24px; /* Bigger letters for title */
+  letter-spacing: 3px; /* Space between letters */
+}
+
+/* ---------------------- */
+/* 5. Progress Bar Styling */
+/* ---------------------- */
+.progress-bar {
+  height: 10px; /* Thickness of the bar */
+  background: #1e293b; /* Dark gray bar background */
+  border-radius: 6px; /* Rounded edges */
+  overflow: hidden; /* Hide anything sticking outside the bar */
+}
+
+/* ---------------------- */
+/* 6. Moving Part of Progress Bar */
+/* ---------------------- */
+.progress {
+  height: 100%; /* Fill the bar vertically */
+  width: 0; /* Start empty */
+  background: linear-gradient(90deg, #38bdf8, #6366f1); /* Blue-purple gradient */
+  animation: load 12s linear forwards; /* Move bar from 0 to full in 12 seconds */
+}
+
+/* ---------------------- */
+/* 7. Status Text Below Bar */
+/* ---------------------- */
+.status {
+  margin-top: 22px; /* Space above text */
+  height: 22px; /* Space for text */
+  position: relative; /* Needed for positioning words absolutely inside */
+  font-size: 15px; /* Small readable text */
+}
+
+/* ---------------------- */
+/* 8. Individual Status Words */
+/* ---------------------- */
+.status span {
+  position: absolute; /* Stack words on top of each other */
+  width: 100%; /* Take full width */
+  left: 0; /* Start from left edge */
+  opacity: 0; /* Start invisible */
+}
+
+/* ---------------------- */
+/* 9. Assign Animations to Words */
+/* ---------------------- */
+.s1 { animation: show1 12s forwards; } /* First word */
+.s2 { animation: show2 12s forwards; } /* Second word */
+.s3 { animation: show3 12s forwards; } /* Third word */
+.s4 { animation: show4 12s forwards; color: #4ade80; font-weight: 600; } /* Last word green and bold */
+
+/* ---------------------- */
+/* 10. Progress Bar Animation */
+/* ---------------------- */
+@keyframes load {
+  from { width: 0%; } /* Start empty */
+  to   { width: 100%; } /* End full */
+}
+
+/* ---------------------- */
+/* 11. Status Text Animations (Show one by one) */
+/* ---------------------- */
+
+/* Word 1 appears, then disappears */
+@keyframes show1 {
+  0%   { opacity: 0; } /* invisible at start */
+  10%  { opacity: 1; } /* appear */
+  25%  { opacity: 1; } /* stay visible */
+  30%  { opacity: 0; } /* disappear */
+  100% { opacity: 0; } /* stay invisible */
+}
+
+/* Word 2 appears after Word 1 disappears */
+@keyframes show2 {
+  0%   { opacity: 0; }
+  30%  { opacity: 0; } 
+  35%  { opacity: 1; } 
+  50%  { opacity: 1; } 
+  55%  { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+/* Word 3 appears after Word 2 disappears */
+@keyframes show3 {
+  0%   { opacity: 0; }
+  55%  { opacity: 0; } 
+  60%  { opacity: 1; } 
+  75%  { opacity: 1; } 
+  80%  { opacity: 0; } 
+  100% { opacity: 0; }
+}
+
+/* Word 4 appears last and stays visible */
+@keyframes show4 {
+  0%   { opacity: 0; }
+  80%  { opacity: 0; }
+  85%  { opacity: 1; } 
+  100% { opacity: 1; } 
+}

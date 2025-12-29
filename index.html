@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!-- This tells the browser: "This is an HTML5 document" -->
+
+<html lang="en">
+<!-- The main container of the webpage
+     lang="en" means the language is English -->
+
+<head>
+  <meta charset="UTF-8">
+  <!-- This allows the page to show all characters correctly
+       (like ✓, symbols, etc.) -->
+
+  <title>Perceived Load Experience</title>
+  <!-- This text appears on the browser tab -->
+
+  <link rel="stylesheet" href="style.css">
+  <!-- This connects our HTML file to the CSS file
+       so styles and animations can work -->
+</head>
+
+<body>
+<!-- Everything inside <body> is visible on the screen -->
+
+  <div class="loader-container">
+  <!-- This is the main box that holds the entire loader UI -->
+
+    <h1 class="title">Loading</h1>
+    <!-- Big heading shown on top saying "Loading" -->
+
+    <div class="progress-bar">
+    <!-- This is the outer empty bar (background of progress bar) -->
+
+      <div class="progress"></div>
+      <!-- This inner bar moves from left to right
+           to show loading progress -->
+    </div>
+
+    <div class="status">
+    <!-- This section shows loading messages one by one -->
+
+      <span class="s1">Initializing...</span>
+      <!-- First message shown at the beginning -->
+
+      <span class="s2">Loading resources...</span>
+      <!-- Second message shown after the first one disappears -->
+
+      <span class="s3">Almost ready...</span>
+      <!-- Third message shown next -->
+
+      <span class="s4">Completed ✓</span>
+      <!-- Final message shown at the end and stays -->
+    </div>
+
+  </div>
+
+</body>
+</html>
+
